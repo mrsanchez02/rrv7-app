@@ -2,6 +2,7 @@ import {
   isRouteErrorResponse,
   Links,
   Meta,
+  NavLink,
   Outlet,
   Scripts,
   ScrollRestoration,
@@ -42,7 +43,59 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return <>
+    <ul className="flex">
+      <li className="mr-6">
+        <NavLink 
+          className={({ isActive }) => 
+            isActive 
+              ? "text-green-600 font-semibold" 
+              : "text-blue-500 hover:text-blue-800"
+          } 
+          to="/"
+        >
+          Home
+        </NavLink>
+      </li>
+      <li className="mr-6">
+        <NavLink 
+          className={({ isActive }) => 
+            isActive 
+              ? "text-green-600 font-semibold" 
+              : "text-blue-500 hover:text-blue-800"
+          } 
+          to="finances"
+        >
+          Finances
+        </NavLink>
+      </li>
+      <li className="mr-6">
+        <NavLink 
+          className={({ isActive }) => 
+            isActive 
+              ? "text-green-600 font-semibold" 
+              : "text-blue-500 hover:text-blue-800"
+          } 
+          to="personal-info"
+        >
+          Personal Info
+        </NavLink>
+      </li>
+      <li>
+        <NavLink 
+          className={({ isActive }) => 
+            isActive 
+              ? "text-green-600 font-semibold" 
+              : "text-blue-500 hover:text-blue-800"
+          } 
+          to="/post/1"
+        >
+          {({ isPending }) => isPending ? "Loading..." : "Last post"}
+        </NavLink>
+      </li>
+    </ul>
+    <Outlet />
+  </>;
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
